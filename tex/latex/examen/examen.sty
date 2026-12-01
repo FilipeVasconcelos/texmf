@@ -377,7 +377,10 @@
   \def\AMC@loc@none{\fr{Aucune de ces r\'eponses n'est correcte.}%
                        {None of these answers is correct.}}%
 }
-\AtBeginDocument{\g@addto@macro\AMC@loc@FR{\examen@patchloc}}
+\AtBeginDocument{%
+  \@ifundefined{AMC@loc@FR}{}%
+    {\g@addto@macro\AMC@loc@FR{\examen@patchloc}}%
+}
 
 \newlength{\examen@boxwidth}
 \ifexamen@amc
