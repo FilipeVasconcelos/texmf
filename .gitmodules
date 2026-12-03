@@ -1,0 +1,4 @@
+[submodule "tex/latex/esme"]
+	path = tex/latex/esme
+	url = https://github.com/EsmeEngineeringSchool/templatesLaTeX.git
+	branch = main

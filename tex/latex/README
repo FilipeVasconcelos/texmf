@@ -2,6 +2,13 @@ Ensemble des sty développés pour l'enseignement des différents
 modules de l'ESME.
 
 # -----------------------------------------------------------------------------
+# submodule
+# -----------------------------------------------------------------------------
+esme/  -> https://github.com/EsmeEngineeringSchool/templatesLaTeX (branche main)
+    thèmes beamer esme et esmeDL, examen, td, tcoloresme (anciennement tcolorfmv)
+    Ne pas modifier ces fichiers ici sans pousser vers templatesLaTeX (voir README.md).
+
+# -----------------------------------------------------------------------------
 # dev. par un tier
 # -----------------------------------------------------------------------------
 doclicense/
@@ -61,9 +68,6 @@ schemablocfmv/
 
 siunitxfmv/
     [2019/10/21 v0.01 LaTeX package de déclarations d'unités siunitx]
-
-tcolorfmv/
-    [2019/10/21 v0.01 LaTeX package de macros tcolorbox variées]
 
 qcmexoq/ tdexoq/
     [2017/06/05 v0.01 LaTeX package commande pour la création d'exercices et de questions]
