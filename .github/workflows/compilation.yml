@@ -1,0 +1,26 @@
+name: Compilation
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  compilation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Installer TeX Live
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-pictures texlive-science texlive-lang-french \
+            texlive-fonts-recommended texlive-fonts-extra texlive-pstricks \
+            lmodern python3-pygments
+
+      - name: Chaque paquet se charge seul, documentations
+        run: TEXMFHOME="$GITHUB_WORKSPACE" tests/paquets_seuls.sh

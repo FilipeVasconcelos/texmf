@@ -8,13 +8,13 @@
 % 
 \NeedsTeXFormat{LaTeX2e}[1994/06/01]
 \ProvidesPackage{tikzfmv}
-  [2019/10/21 v0.01 LaTeX package de macros tikz variées]
+  [2026/12/08 v0.02 LaTeX package de macros tikz variées]
 
 \RequirePackage{tikz}
 \RequirePackage{pgfplots}
 \RequirePackage{xspace}
-\def\hi{Ce paquet regroupe des macros tikz utiles pour fmv.}
-\let\myDate\date
+% shapes.misc : style cross ; intersections : \markangle
+\usetikzlibrary{shapes.misc,intersections}
 
 \tikzset{%
   % use: dblarw={color}{totalouterwidth}{outlineinsidewidth}
@@ -34,9 +34,8 @@
       shorten >=2*#3,
       shorten <=#3,
     },
-    dblarw/.default={gray}{5pt}{1pt},
-    dblarw/.initial={gray}{5pt}{1pt},
-  }
+  },
+  dblarw/.default={gray}{5pt}{1pt},
 }
 \tikzset{%
   dblarwR/.style n args={3}{%,
@@ -55,9 +54,8 @@
       shorten >=2*#3,
       shorten <=#3,
     },
-    dblarwR/.default={gray}{5pt}{1pt},
-    dblarwR/.initial={gray}{5pt}{1pt},
-  }
+  },
+  dblarwR/.default={gray}{5pt}{1pt},
 }
 \tikzset{cross/.style={cross out, draw=black, minimum size=2*(#1-\pgflinewidth), inner sep=0pt, outer sep=0pt},
         %default radius will be 1pt. 
@@ -79,72 +77,39 @@ circ/.default={1pt}}
     \filldraw[fill=blue!50!white,opacity=0.50] (#1,#2,#3) circle[radius=#4];
     }
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%not working yet
-\newcommand{\tenpow}[1]{%
-$10^{#1}$%
-}
-\newcounter{tpcounter}
-\newcommand{\tp}[1][]{
-\def\tmp{#1}%
-\ifx\tmp\empty
-\stepcounter{tpcounter}
-\tenpow{\thetpcounter}
-\else
-\setcounter{tpcounter}{\number#1}
-\tenpow{\thetpcounter}
-\fi}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \definecolor{col1}{RGB}{57,106,177}
-\tikzstyle{tcol1}=[thick,col1]
+\tikzset{tcol1/.style={thick,col1}}
 \definecolor{col2}{RGB}{218,124,48}
-\tikzstyle{tcol2}=[thick,col2]
+\tikzset{tcol2/.style={thick,col2}}
 \definecolor{col3}{RGB}{62,150,81}
-\tikzstyle{tcol3}=[thick,col3]
+\tikzset{tcol3/.style={thick,col3}}
 \definecolor{col4}{RGB}{204,37,41}
-\tikzstyle{tcol4}=[thick,col4]
+\tikzset{tcol4/.style={thick,col4}}
 \definecolor{col5}{RGB}{83,81,83}
-\tikzstyle{tcol5}=[thick,col5]
+\tikzset{tcol5/.style={thick,col5}}
 \definecolor{col6}{RGB}{107,76,154}
-\tikzstyle{tcol6}=[thick,col6]
+\tikzset{tcol6/.style={thick,col6}}
 \definecolor{col7}{RGB}{146,36,40}
-\tikzstyle{tcol7}=[thick,col7]
+\tikzset{tcol7/.style={thick,col7}}
 \definecolor{col8}{RGB}{148,139,61}
-\tikzstyle{tcol8}=[thick,col8]
-\definecolor{col1}{RGB}{57,106,177}
-\tikzstyle{utcol1}=[ultra thick,col1]
-\definecolor{col2}{RGB}{218,124,48}
-\tikzstyle{utcol2}=[ultra thick,col2]
-\definecolor{col3}{RGB}{62,150,81}
-\tikzstyle{utcol3}=[ultra thick,col3]
-\definecolor{col4}{RGB}{204,37,41}
-\tikzstyle{utcol4}=[ultra thick,col4]
-\definecolor{col5}{RGB}{83,81,83}
-\tikzstyle{utcol5}=[ultra thick,col5]
-\definecolor{col6}{RGB}{107,76,154}
-\tikzstyle{utcol6}=[ultra thick,col6]
-\definecolor{col7}{RGB}{146,36,40}
-\tikzstyle{utcol7}=[ultra thick,col7]
-\definecolor{col8}{RGB}{148,139,61}
-\tikzstyle{utcol8}=[ultra thick,col8]
-\definecolor{col1}{RGB}{57,106,177}
-\tikzstyle{vtcol1}=[very thick,col1]
-\definecolor{col2}{RGB}{218,124,48}
-\tikzstyle{vtcol2}=[very thick,col2]
-\definecolor{col3}{RGB}{62,150,81}
-\tikzstyle{vtcol3}=[very thick,col3]
-\definecolor{col4}{RGB}{204,37,41}
-\tikzstyle{vtcol4}=[very thick,col4]
-\definecolor{col5}{RGB}{83,81,83}
-\tikzstyle{vtcol5}=[very thick,col5]
-\definecolor{col6}{RGB}{107,76,154}
-\tikzstyle{vtcol6}=[very thick,col6]
-\definecolor{col7}{RGB}{146,36,40}
-\tikzstyle{vtcol7}=[very thick,col7]
-\definecolor{col8}{RGB}{148,139,61}
-\tikzstyle{vtcol8}=[very thick,col8]
-
+\tikzset{tcol8/.style={thick,col8}}
+\tikzset{utcol1/.style={ultra thick,col1}}
+\tikzset{utcol2/.style={ultra thick,col2}}
+\tikzset{utcol3/.style={ultra thick,col3}}
+\tikzset{utcol4/.style={ultra thick,col4}}
+\tikzset{utcol5/.style={ultra thick,col5}}
+\tikzset{utcol6/.style={ultra thick,col6}}
+\tikzset{utcol7/.style={ultra thick,col7}}
+\tikzset{utcol8/.style={ultra thick,col8}}
+\tikzset{vtcol1/.style={very thick,col1}}
+\tikzset{vtcol2/.style={very thick,col2}}
+\tikzset{vtcol3/.style={very thick,col3}}
+\tikzset{vtcol4/.style={very thick,col4}}
+\tikzset{vtcol5/.style={very thick,col5}}
+\tikzset{vtcol6/.style={very thick,col6}}
+\tikzset{vtcol7/.style={very thick,col7}}
+\tikzset{vtcol8/.style={very thick,col8}}
 \pgfplotscreateplotcyclelist{fmvcolist}{%
 {col1},
 {col2},
@@ -155,73 +120,64 @@ $10^{#1}$%
 {col7},
 {col8},
 }
-\tikzstyle{solid}=                   [dash pattern=]
-\tikzstyle{dotted}=                  [dash pattern=on \pgflinewidth off 2pt]
-\tikzstyle{densely dotted}=          [dash pattern=on \pgflinewidth off 1pt]
-\tikzstyle{loosely dotted}=          [dash pattern=on \pgflinewidth off 4pt]
-\tikzstyle{dashed}=                  [dash pattern=on 3pt off 3pt]
-\tikzstyle{densely dashed}=          [dash pattern=on 3pt off 2pt]
-\tikzstyle{loosely dashed}=          [dash pattern=on 3pt off 6pt]
-\tikzstyle{dashdotted}=              [dash pattern=on 5pt off 2pt on \the\pgflinewidth off 2pt]
-\tikzstyle{densely dashdotted}=      [dash pattern=on 3pt off 1pt on \the\pgflinewidth off 1pt]
-\tikzstyle{loosely dashdotted}=      [dash pattern=on 3pt off 4pt on \the\pgflinewidth off 4pt]
-
+\tikzset{solid/.style={dash pattern=}}
+\tikzset{dotted/.style={dash pattern=on \pgflinewidth off 2pt}}
+\tikzset{densely dotted/.style={dash pattern=on \pgflinewidth off 1pt}}
+\tikzset{loosely dotted/.style={dash pattern=on \pgflinewidth off 4pt}}
+\tikzset{dashed/.style={dash pattern=on 3pt off 3pt}}
+\tikzset{densely dashed/.style={dash pattern=on 3pt off 2pt}}
+\tikzset{loosely dashed/.style={dash pattern=on 3pt off 6pt}}
+\tikzset{dashdotted/.style={dash pattern=on 5pt off 2pt on \the\pgflinewidth off 2pt}}
+\tikzset{densely dashdotted/.style={dash pattern=on 3pt off 1pt on \the\pgflinewidth off 1pt}}
+\tikzset{loosely dashdotted/.style={dash pattern=on 3pt off 4pt on \the\pgflinewidth off 4pt}}
 \tikzset{BarreStyle/.style =   {opacity=.3,line width=4mm,line cap=round,color=#1}}
 \tikzset{SignePlus/.style  =   {above left,opacity=0.8,circle,inner sep=0.5pt,fill=#1!50}}
 \tikzset{SigneMoins/.style =   {above right,opacity=0.8,circle,inner sep=0.5pt,fill=#1!50}}
 \tikzset{node style ge/.style={circle,font=\bfseries}}
 
-\tikzstyle{signalb}=[very thick,col1,samples=256]
-\tikzstyle{signalo}=[very thick,col2,samples=256]
-\tikzstyle{signalg}=[very thick,col3,samples=256]
-\tikzstyle{signalr}=[very thick,col4,samples=256]
-\tikzstyle{signaln}=[very thick,col5,samples=256]
-\tikzstyle{signalv}=[very thick,col6,samples=256]
-\tikzstyle{signalm}=[very thick,col7,samples=256]
-\tikzstyle{signaly}=[very thick,col8,samples=256]
-%\tikzstyle{signaln6g}=[very thick,black!60!green,samples=201]
-%\tikzstyle{signaln1g}=[very thick,black!10!green,samples=201]
-%\tikzstyle{signaln3r}=[very thick,black!30!red,samples=201]
-%\tikzstyle{signaln5w}=[very thick,black!50!white,samples=201]
-\tikzstyle{envelop}=[very thick,col5,samples=256,dotted]
-\tikzstyle{signaljump}=[dashed,very thick,blue]
-
-\tikzstyle{utr}=[ultra thick,col4]
-\tikzstyle{utb}=[ultra thick,col1]
-\tikzstyle{utg}=[ultra thick,col3]
-\tikzstyle{utn}=[ultra thick,col5]
-
-\tikzstyle{dutb}=[dashed,ultra thick,col1]
-\tikzstyle{duto}=[dashed,ultra thick,col2]
-\tikzstyle{dutg}=[dashed,ultra thick,col3]
-\tikzstyle{dutr}=[dashed,ultra thick,col4]
-\tikzstyle{dutn}=[dashed,ultra thick,col5]
-
-\tikzstyle{vtr}=[very thick,col4]
-\tikzstyle{vtb}=[very thick,col1]
-%\tikzstyle{vtn6g}=[very thick,black!60!green]
-
-\tikzstyle{tr}=[thick,col4]
-\tikzstyle{tb}=[thick,col1]
-%\tikzstyle{tn6g}=[thick,black!60!green]
-
-\tikzstyle{dtn}=[dashed,thick,col5]
-\tikzstyle{dtr}=[dashed,thick,col4]
-\tikzstyle{dtb}=[dashed,thick,col1]
-\tikzstyle{dtg}=[dashed,thick,col3]
-
-\tikzstyle{dvtn}=[dashed,very thick,col5]
-\tikzstyle{dvtr}=[dashed,very thick,col4]
-\tikzstyle{dvtb}=[dashed,very thick,col1]
-\tikzstyle{dvtg}=[dashed,very thick,col3]
-
-\tikzstyle{dvtgf}=[dashed,very thick,col3,-latex]
-
+\tikzset{signalb/.style={very thick,col1,samples=256}}
+\tikzset{signalo/.style={very thick,col2,samples=256}}
+\tikzset{signalg/.style={very thick,col3,samples=256}}
+\tikzset{signalr/.style={very thick,col4,samples=256}}
+\tikzset{signaln/.style={very thick,col5,samples=256}}
+\tikzset{signalv/.style={very thick,col6,samples=256}}
+\tikzset{signalm/.style={very thick,col7,samples=256}}
+\tikzset{signaly/.style={very thick,col8,samples=256}}
+%\tikzset{signaln6g/.style={very thick,black!60!green,samples=201}}
+%\tikzset{signaln1g/.style={very thick,black!10!green,samples=201}}
+%\tikzset{signaln3r/.style={very thick,black!30!red,samples=201}}
+%\tikzset{signaln5w/.style={very thick,black!50!white,samples=201}}
+\tikzset{envelop/.style={very thick,col5,samples=256,dotted}}
+\tikzset{signaljump/.style={dashed,very thick,blue}}
+\tikzset{utr/.style={ultra thick,col4}}
+\tikzset{utb/.style={ultra thick,col1}}
+\tikzset{utg/.style={ultra thick,col3}}
+\tikzset{utn/.style={ultra thick,col5}}
+\tikzset{dutb/.style={dashed,ultra thick,col1}}
+\tikzset{duto/.style={dashed,ultra thick,col2}}
+\tikzset{dutg/.style={dashed,ultra thick,col3}}
+\tikzset{dutr/.style={dashed,ultra thick,col4}}
+\tikzset{dutn/.style={dashed,ultra thick,col5}}
+\tikzset{vtr/.style={very thick,col4}}
+\tikzset{vtb/.style={very thick,col1}}
+%\tikzset{vtn6g/.style={very thick,black!60!green}}
+\tikzset{tr/.style={thick,col4}}
+\tikzset{tb/.style={thick,col1}}
+%\tikzset{tn6g/.style={thick,black!60!green}}
+\tikzset{dtn/.style={dashed,thick,col5}}
+\tikzset{dtr/.style={dashed,thick,col4}}
+\tikzset{dtb/.style={dashed,thick,col1}}
+\tikzset{dtg/.style={dashed,thick,col3}}
+\tikzset{dvtn/.style={dashed,very thick,col5}}
+\tikzset{dvtr/.style={dashed,very thick,col4}}
+\tikzset{dvtb/.style={dashed,very thick,col1}}
+\tikzset{dvtg/.style={dashed,very thick,col3}}
+\tikzset{dvtgf/.style={dashed,very thick,col3,-latex}}
 \newcommand\markangle[6][red]{% [color] {X} {origin} {Y} {mark} {radius}
   % filled circle: red by default
   \begin{scope}
     \path[clip] (#2) -- (#3) -- (#4);
-    \fill[color=#1,fill opacity=0.2,draw=#1,name path=circle]
+    \fill[color=#1,fill opacity=0.2,draw=#1,name path global=circle]
     (#3) circle (#6mm);
   \end{scope}
   % middle calculation

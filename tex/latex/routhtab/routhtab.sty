@@ -8,8 +8,6 @@
 \NeedsTeXFormat{LaTeX2e}[1994/06/01]
 \ProvidesPackage{routhtab}
   [2017/06/05 v0.01 LaTeX package pour la création de tableau de routh]
-\def\hi{Ce paquet permet de creer un tableau de routh.}
-\let\myDate\date
 
 \RequirePackage{xargs}
 \RequirePackage{tikz}
@@ -17,6 +15,7 @@
 
 \newcommand*{\DoTikzmark}[3]{\tikzset{external/export next=false}
 \begin{tikzpicture}[remember picture] \coordinate [shift={(#1,#2)}](#3);\end{tikzpicture}}
-\newcommandx*{\colrow}[4][1=,4=30pt]{\tikzset{external/export next=false}\begin{tikzpicture}[overlay,remember picture, line width=#4]\draw[shorten >=-.5em, shorten <=-.5em, #1] (#2.north)--(#3.north);;\end{tikzpicture}}
+\newcommandx*{\colrow}[4][1=,4=30pt]{\tikzset{external/export next=false}\begin{tikzpicture}[overlay,remember picture, line width=#4]\draw[shorten >=-.5em, shorten <=-.5em, #1] (#2.north)--(#3.north);\end{tikzpicture}}
+\endinput
 %%
 %% End of file `routhtab.sty'.

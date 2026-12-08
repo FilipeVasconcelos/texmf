@@ -19,8 +19,6 @@
 %\RequirePackage{gensymb}
 
 
-\def\hi{Ce paquet permet de dessiner des diagrammes de Bode vierge}
-\let\myDate\date
 
 \newcommandx{\bodegain}[6][4=,5=,6=]{%
 \def\xx{#1}
@@ -53,7 +51,7 @@
     width=0.9\textwidth,
     height=\hh\textheight,
     xlabel={Pulsation (rad/s)},
-    ylabel={Phase (degré)},
+    ylabel={Phase (degrés)},
     xticklabels={#4},
     yticklabels={#5},
     ytick={0,1,...,\yy}, 
