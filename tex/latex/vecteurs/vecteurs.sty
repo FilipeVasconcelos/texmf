@@ -8,11 +8,10 @@
 % 
 \NeedsTeXFormat{LaTeX2e}[1994/06/01]
 \ProvidesPackage{vecteurs}
-  [2017/06/05 v0.01 LaTeX package pour le calcul vectoriel]
-\RequirePackage{ifthen}
+  [2026/12/08 v0.02 LaTeX package pour le calcul vectoriel]
+\RequirePackage{xargs}
+\RequirePackage{amsmath}
 
-\def\hi{Ce paquet definit differents vecteurs.}
-\let\myDate\date
 
 
 %vecteurs
@@ -35,11 +34,10 @@
 \newcommand*{\kk}[1]{\overrightarrow{k_{#1}}}
 %dérivée de vecteur
 \newcommand{\dvect}[2]{\left[\dfrac{\mathrm{d}#1}{\mathrm{d}t}\right]_{#2}}
-\newcommand{\dvecte}[2]{\frac{\mathrm{d}^{#1}#2}{\mathrm{d}t}} %anglophone
+\newcommand{\dvecte}[2]{\frac{\mathrm{d}^{#1}#2}{\mathrm{d}t^{#1}}} %anglophone
 
-\newcommand{\ddvect}[2]{\left[\dfrac{\mathrm{d}^2#1}{\mathrm{d}t^2}\right]_#2}
-\newcommand{\ddvecte}[2]{\frac{\mathrm{d}^2^{#1}#2}{\mathrm{d}t^2}} %anglophone
-%\makeatletter
+\newcommand{\ddvect}[2]{\left[\dfrac{\mathrm{d}^2#1}{\mathrm{d}t^2}\right]_{#2}}
+\newcommand{\ddvecte}[2]{\frac{\mathrm{d}^{2}#2}{\mathrm{d}t^{2}}} %anglophone (#1 ignoré, conservé pour compatibilité)
 \@ifpackageloaded{esvect}
 {
 \renewcommand*{\vv}[1]{\overrightarrow{v{#1}}}
@@ -47,7 +45,6 @@
 {
 \newcommand*{\vv}[1]{\overrightarrow{v{#1}}}
 }
-%\makeatother
 \newcommand*{\ww}[1]{\overrightarrow{w{#1}}}
 \newcommandx*{\UU}[1][1=]{\overrightarrow{U_{#1}}}
 \newcommand{\om}{\overrightarrow{\omega}}
@@ -125,4 +122,4 @@
 
 \endinput
 %%
-%% End of file `vecteur.sty'.
+%% End of file `vecteurs.sty'.

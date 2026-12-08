@@ -1,14 +1,14 @@
 \NeedsTeXFormat{LaTeX2e}[1999/01/01]
 \ProvidesPackage{gfluence}
-[2018/06/25 macros tikz de graphe de fluence comme pr\'esent\'e dans Ostertag]
+[2026/12/08 v1.1 macros tikz de graphe de fluence comme pr\'esent\'e dans Ostertag]
 
 \RequirePackage{ifthen}
 \RequirePackage{xparse}
 \RequirePackage{xargs}
 \RequirePackage{tikz}
-\usetikzlibrary{calc,shapes,arrows,decorations.text}
+\usetikzlibrary{calc,shapes,arrows,decorations.markings}
 
-%macros dessin de graphe de fluence comme présenté dans Ostertag
+%macros dessin de graphe de fluence comme prÃ©sentÃ© dans Ostertag
 % version 1.0
 
 \tikzset{
@@ -20,7 +20,7 @@
 }
 
 \tikzset{
-    % style to add an arrow in the middle of a path (boucle élémentaire)
+    % style to add an arrow in the middle of a path (boucle Ã©lÃ©mentaire)
   mid arrow BE/.style={postaction={decorate,decoration={
         markings,
         mark=at position .5 with {\arrow[scale=1.5,#1,rotate=10]{stealth}},
@@ -28,27 +28,26 @@
 }
 
 \tikzset{
-    % style to add an arrow in the middle of a path (boucle élémentaire)
+    % style to add an arrow in the middle of a path (boucle Ã©lÃ©mentaire)
   mid arrow BE2/.style={postaction={decorate,decoration={
         markings,
         mark=at position .5 with {\arrow[scale=1.5,#1,rotate=-10]{stealth}},
         }}},
 }
 %initialisation des styles
-\tikzstyle{gfStyleLien}=[thick,postaction={mid arrow=black}]
-\tikzstyle{gfStyleLienBE}=[thick,postaction={mid arrow BE=black}]
-\tikzstyle{gfStyleLienBE2}=[thick,postaction={mid arrow BE2=black}]
-\tikzstyle{gfStyleNoeud}=[thick,draw, circle,inner sep=2pt,minimum size=0.1em]
-
+\tikzset{gfStyleLien/.style={thick,postaction={mid arrow=black}}}
+\tikzset{gfStyleLienBE/.style={thick,postaction={mid arrow BE=black}}}
+\tikzset{gfStyleLienBE2/.style={thick,postaction={mid arrow BE2=black}}}
+\tikzset{gfStyleNoeud/.style={thick,draw, circle,inner sep=2pt,minimum size=0.1em}}
 \newcommand{\gfStyleLien}[1]{
-\tikzstyle{gfStyleLien}+=[#1]
+\tikzset{gfStyleLien/.append style={#1}}
 }
 
 \newcommand{\gfStyleNoeud}[1]{
-\tikzstyle{gfStyleNoeud}+=[#1]
+\tikzset{gfStyleNoeud/.append style={#1}}
 }
 
-% Commandes d'entrée et sortie
+% Commandes d'entrÃ©e et sortie
 \newcommandx{\gfEntree}[5][1=0,2=0,3=+]{
     \node (#5O) at (0,#2em) {};
     \node [right of=#5O, node distance=#1em,name=#5,coordinate] {};
@@ -86,7 +85,7 @@
         \node [yshift=-0.8em,xshift=#4em] at (#6) {#2};
     }
 }
-%boucle élémentaire
+%boucle Ã©lÃ©mentaire
 \newcommandx{\gfBoucleE}[5][1=,2=-,3=2.2,4=1]{
     \ifthenelse{\equal{#2}{-}}{
         \node [below of=#5, node distance=1.1em, minimum size=0em](NO) {};
@@ -110,7 +109,7 @@
     }
 }
 
-%Commandes de décalage de noeud
+%Commandes de dÃ©calage de noeud
 \newcommand{\gfDecaleNoeudy}[3][5]{
 \node [below of=#2, node distance=#1em, minimum size=0em](#3) {};
 \node (#3droite) at (#3){};
@@ -121,4 +120,6 @@
 \node (#3droite) at (#3){};
 \node (#3gauche) at (#3){};
 }
-
+\endinput
+%%
+%% End of file `gfluence.sty'.

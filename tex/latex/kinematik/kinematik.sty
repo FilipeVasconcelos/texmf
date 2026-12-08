@@ -7,16 +7,15 @@
 %% in directory macros/latex/base/lppl.txt.
 % 
 \NeedsTeXFormat{LaTeX2e}[1994/06/01]
+\ProvidesPackage{kinematik}
+  [2026/12/08 v1.1 LaTeX package commande pour la mécanique des solides]
+% v0.01 2017/06/05 cinématique des solides ; v1.0 2018/10/01 mécanique des solides
 \RequirePackage{xargs}
 \RequirePackage{xparse}
+\RequirePackage{ifthen}
 \RequirePackage{mathfmv}
 \RequirePackage{vecteurs}
-\ProvidesPackage{kinematik}
-  [2017/06/05 v0.01 LaTeX package commande pour la cinématique des solides;
-   2018/10/01 v1.0 LaTeX package commande pour la mécanique des solides]
 
-\def\hi{Ce paquet donne acc\`es à un grand nombre de grandeur math\'ematique pour la m\'ecanique des solides.}
-\let\myDate\date
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%% Ecriture dérivée %%%%%%%%%%%%%%%%%%%
@@ -62,7 +61,7 @@
 \newcommandx*{\torCe}[3]{\Big\{\mathcal{V}^{#1}_{#2}\Big\}_{#3}} %anglophone
 \newcommandx*{\torCeFull}[5]{\torCe{#1}{#2}{#3}=\left\{ 
 \begin{matrix}
-\Ome{#1}{#2}={#4}\
+\Ome{#1}{#2}={#4}
 \\
 \TVe{#1}{#2}{#3}={#5}\\
 \end{matrix}
@@ -109,7 +108,7 @@
 \newcommandx*{\torKe}[3]{\Big\{\mathcal{P}^{#1}_{#2}\Big\}_{#3}} %anglophone
 \newcommandx*{\torKeFull}[5]{\torKe{#1}{#2}{#3}=\left\{ 
 \begin{matrix}
-\vect{p}_{#2}^{#1}={#4}\
+\vect{p}_{#2}^{#1}={#4}
 \\
 \vect{\sigma}_{#3 \in #2}^{#1}={#5}\\
 \end{matrix}
@@ -128,7 +127,7 @@
 \newcommandx*{\torDe}[4][4=]{\Big\{\mathcal{D}^{#1}_{#2}\Big\}_{\mathrm{#3}_{#4}}} %anglophone
 \newcommandx*{\torDeFull}[5]{\Big\{\mathcal{D}^{#1}_{#2}\Big\}_{#3}=\left\{ 
 \begin{matrix}
-{#4}\
+{#4}
 \\
 {#5}\\
 \end{matrix}

@@ -7,10 +7,8 @@
 %% in directory macros/latex/base/lppl.txt.
 \NeedsTeXFormat{LaTeX2e}[1994/06/01]
 \ProvidesPackage{poles}
-[2019/10/19 v0.1 LaTeX package pour la création de carte de pôles et zéros.
- 2021/11/04 v0.2 LaTeX package pour la création de carte de pôles et zéros]
-\def\hi{Ce paquet permet de creer une carte de pôles et zéros.}
-\let\myDate\date
+[2026/12/08 v0.3 LaTeX package pour la création de carte de pôles et zéros]
+% v0.1 2019/10/19 ; v0.2 2021/11/04
 
 \RequirePackage{tikzfmv}
 \RequirePackage{mathfmv}
@@ -24,9 +22,9 @@
 \usetikzlibrary{decorations}
 
 \newcommandx{\tics}[2][2=p]{
-    \ifthenelse{\equal{\xx}{0}}{%Re different de zero
+    \ifthenelse{\equal{\poles@x}{0}}{%Re different de zero
     }{
-    \draw[thin] (#2#1|-0,0)   node[below] {\footnotesize \xx} -- ++ (0,0.1);
+    \draw[thin] (#2#1|-0,0)   node[below] {\footnotesize \poles@x} -- ++ (0,0.1);
     }
     \ifthenelse{\equal{\yp}{0}}{%Im different de zero
     }{
@@ -35,62 +33,62 @@
 }
 
 \newcommandx{\dpole}[5][4=blue,5=below]{
-    \def\xx{#1}
+    \def\poles@x{#1}
     \def\yp{#2}
-    \pgfmathsetmacro{\xp}{\xx+\xs};
-    \def\pos{#5}
+    \pgfmathsetmacro{\xp}{\poles@x+\xs};
+    \def\poles@pos{#5}
     \node (p#3) at (\xp,\yp) [thick,cross=4pt,#4]       {};
-    \ifthenelse{\equal{\pos}{left}}{%left
+    \ifthenelse{\equal{\poles@pos}{left}}{%left
         \node at (\xp,\yp) [#4,#5,xshift=-0.5em]  {$\boldsymbol{p_{#3}}$};
     }{}
-    \ifthenelse{\equal{\pos}{right}}{%right
+    \ifthenelse{\equal{\poles@pos}{right}}{%right
         \node at (\xp,\yp) [#4,#5,xshift=0.5em]   {$\boldsymbol{p_{#3}}$};
     }{}
-    \ifthenelse{\equal{\pos}{below}}{%below
+    \ifthenelse{\equal{\poles@pos}{below}}{%below
         \node at (\xp,\yp) [#4,#5,yshift=-0.5em]  {$\boldsymbol{p_{#3}}$};
     }{}
-    \ifthenelse{\equal{\pos}{above}}{%above
+    \ifthenelse{\equal{\poles@pos}{above}}{%above
         \node at (\xp,\yp) [#4,#5,yshift=0.5em]   {$\boldsymbol{p_{#3}}$};
     }{}
 }
 \newcommandx{\dzero}[5][4=red,5=above]{
-    \def\xx{#1}
+    \def\poles@x{#1}
     \def\yp{#2}
-    \pgfmathsetmacro{\xp}{\xx+\xs};
-    \def\pos{#5}
+    \pgfmathsetmacro{\xp}{\poles@x+\xs};
+    \def\poles@pos{#5}
     \node (z#3) at (\xp,\yp) [thick,circ=4pt,#4]        {};
-    \ifthenelse{\equal{\pos}{left}}{%left
-        \node at (\xp,\yp) [#4,#5,yshift=-0.5em]  {$\boldsymbol{z_{#3}}$};
+    \ifthenelse{\equal{\poles@pos}{left}}{%left
+        \node at (\xp,\yp) [#4,#5,xshift=-0.5em]  {$\boldsymbol{z_{#3}}$};
     }{}
-    \ifthenelse{\equal{\pos}{right}}{%right
+    \ifthenelse{\equal{\poles@pos}{right}}{%right
         \node at (\xp,\yp) [#4,#5,xshift=0.5em]   {$\boldsymbol{z_{#3}}$};
     }{}
-    \ifthenelse{\equal{\pos}{below}}{%below
+    \ifthenelse{\equal{\poles@pos}{below}}{%below
         \node at (\xp,\yp) [#4,#5,yshift=-0.5em]  {$\boldsymbol{z_{#3}}$};
     }{}
-    \ifthenelse{\equal{\pos}{above}}{%above
+    \ifthenelse{\equal{\poles@pos}{above}}{%above
         \node at (\xp,\yp) [#4,#5,yshift=0.5em]   {$\boldsymbol{z_{#3}}$};
     }{}
 }
 
 \newcommandx{\carte}[6][1=l,2=-2.0,3=2.0,4=-2.0,5=2.0,6=1.0]{
-    \def\mode{#1}
+    \def\poles@mode{#1}
     \def\xmin{#2}
     \def\xmax{#3}
     \def\ymin{#4}
     \def\ymax{#5}
     \def\txs{#6}
-    \ifthenelse{\equal{\mode}{l}}{%left
+    \ifthenelse{\equal{\poles@mode}{l}}{%left
         \pgfmathsetmacro{\xs}{\txs};
 		\draw[very thick,-latex] (\xs,\ymin) -- (\xs,\ymax) node[left]  {$\boldsymbol{\Im{p}}$};
 		\draw[very thick,-latex] (\xmin,0) -- (\xmax,0) node[below]     {$\boldsymbol{\Re{p}}$};
 }{}
-    \ifthenelse{\equal{\mode}{c}}{%center
+    \ifthenelse{\equal{\poles@mode}{c}}{%center
         \pgfmathsetmacro{\xs}{0}
         \draw[very thick,-latex] (\xs,\ymin) -- (\xs,\ymax) node[left]  {$\boldsymbol{\Im{p}}$};
         \draw[very thick,-latex] (\xmin,0) -- (\xmax,0) node[below]     {$\boldsymbol{\Re{p}}$};
 }{}
-    \ifthenelse{\equal{\mode}{r}}{%right
+    \ifthenelse{\equal{\poles@mode}{r}}{%right
         \pgfmathsetmacro{\xs}{-\txs}
         \draw[very thick,-latex] (\xs,\ymin) -- (\xs,\ymax) node[left]  {$\boldsymbol{\Im{p}}$};
         \draw[very thick,-latex] (\xmin,0) -- (\xmax,0) node[below]     {$\boldsymbol{\Re{p}}$};

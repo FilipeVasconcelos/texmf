@@ -1,4 +1,4 @@
-% tdexoq package
+% qcmexoq package
 % 
 % (c) Filipe Vasconcelos
 %
@@ -7,14 +7,16 @@
 %% in directory macros/latex/base/lppl.txt.
 
 \NeedsTeXFormat{LaTeX2e}[1994/06/01]
-\ProvidesPackage{tdexoq}
-  [2017/06/05 v0.01 LaTeX package commande pour la création d'exercices et de questions]
+\ProvidesPackage{qcmexoq}
+  [2026/12/08 v0.02 LaTeX package commande pour la création d'exercices et de questions (QCM)]
 
-\def\hi{Ce paquet permet de définir les commandes exercice et question.}
-\let\myDate\date
 
 \RequirePackage{xargs}
 \RequirePackage{ifthen}
+\RequirePackage{xspace}
+\RequirePackage{xcolor}
+% couleur des étoiles (même valeur que tikzfmv)
+\providecolor{col1}{RGB}{57,106,177}
 %\RequirePackage{MnSymbol}
 \RequirePackage{bbding}
 
@@ -40,7 +42,6 @@
 \newcommand{\mprdifficile}{\marginpar{\hfill\mystar\mystar\mystar}}
 \newcommand{\mprtresdifficile}{\marginpar{\hfill\mystar\mystar\mystar\mystar}}
 
-\makeatletter
 \newcommand*\ifcounter[1]{%
 \ifcsname c@#1\endcsname
     \expandafter\@firstoftwo
@@ -48,7 +49,6 @@
     \expandafter\@secondoftwo
 \fi
 }
-\makeatother
 
 \ifcounter{chapter}{\newcounter{numexos}[chapter]}{\newcounter{numexos}}
 %\setcounter{numexos}{0}
@@ -67,4 +67,4 @@
 }
 \endinput
 %%
-%% End of file `tdexoq.sty'.
+%% End of file `qcmexoq.sty'.

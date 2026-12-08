@@ -20,18 +20,15 @@
 \usetikzlibrary{calc,quotes,angles}
 \RequirePackage{amsmath}
 \RequirePackage{kinematik}
-\def\hi{Ce paquet dessine des figures planes tikz de changement 
-de base pour la cinématique.}
-\let\myDate\date
 
 \newcommandx{\figplanes}[8][1=,2=alpha,3=,4=1,5=black,6=0,7=black,usedefault]{ 
-\def\mode{#1}
-\ifthenelse{\equal{\mode}{t}\OR\equal{\mode}{tv}}{%
+\def\fp@mode{#1}
+\ifthenelse{\equal{\fp@mode}{t}\OR\equal{\fp@mode}{tv}}{%
     \ifthenelse{\equal{#2}{alpha}}{%
-        \def\angle{\cang{lambda}{#3}}
-    }{\def\angle{\cang{#2}{#3}}}
+        \def\fp@angle{\cang{lambda}{#3}}
+    }{\def\fp@angle{\cang{#2}{#3}}}
 }{
-    \def\angle{\cang{#2}{#3}}
+    \def\fp@angle{\cang{#2}{#3}}
 }
 \def\rrt{#4}
 \def\cct{#5} % color
@@ -52,12 +49,12 @@ de base pour la cinématique.}
 \def\origined{\ccent{#6}{#7}}
 \def\originedm{\ccentm{#6}{#7}}
 
-\ifthenelse{\equal{\mode}{h}}{%
+\ifthenelse{\equal{\fp@mode}{h}}{%
     %help mode
-    \texttt{\textbackslash fplanes[mode][a][a\_i][r\_t][col\_t][r\_f][col\_t]\{[axe1][axe2][axe3][c][c\_i][t][t\_i]\}}\\
+    \texttt{\textbackslash figplanes[mode][a][a\_i][r\_t][c\_t][r\_f][c\_f]\{[axe1][axe2][axe3][c][c\_i][t][t\_i]\}}\\
 
 \begin{itemize}
-    \item \texttt{mode} $=$ h, t, r, b (défault : \texttt{vide})
+    \item \texttt{mode} $=$ h, t, r, b (défaut : \texttt{vide})
         \begin{itemize}
             \item \texttt{h}    : afficher cette aide
             \item \texttt{vide} : figure plane en rotation
@@ -66,24 +63,24 @@ de base pour la cinématique.}
             \item \texttt{t}    : figure plane en translation
             \item \texttt{tv}   : figure plane en translation $+$ vecteur vitesse
         \end{itemize}
-    \item \texttt{a}    : lettre grec de l'angle/longueur (défault : \texttt{alpha} ou \texttt{lambda})
-    \item \texttt{a\_i} : indice de l'angle (défault : \texttt{vide})
-    \item \texttt{r\_t} : indice du repère tournant/translaté  (défault : \texttt{1})
-    \item \texttt{c\_t} : couleur du repère tournant/translaté (défault : \texttt{black})
-    \item \texttt{r\_f} : indice du repère fixe (défault : \texttt{0})
-    \item \texttt{c\_f} : couleur du repère fixe (défault : \texttt{black})
-    \item \texttt{axe1} : l'axe pointant vers la droite (défault : \texttt{x})
-    \item \texttt{axe2} : l'axe pointant vers le haut (défault : \texttt{y})
-    \item \texttt{axe3} : l'axe sortant (défault : \texttt{z})
-    \item \texttt{c}    : origine des repères (défault : \texttt{O})
-    \item \texttt{c\_i} : indice de l'origine (défault : \texttt{vide})
-    \item \texttt{t}    : origine du  repère translaté (défault : \texttt{O})
-    \item \texttt{t\_i} : indice de l'origine du repère translaté  (défault : \texttt{1})
+    \item \texttt{a}    : lettre grec de l'angle/longueur (défaut : \texttt{alpha} ou \texttt{lambda})
+    \item \texttt{a\_i} : indice de l'angle (défaut : \texttt{vide})
+    \item \texttt{r\_t} : indice du repère tournant/translaté  (défaut : \texttt{1})
+    \item \texttt{c\_t} : couleur du repère tournant/translaté (défaut : \texttt{black})
+    \item \texttt{r\_f} : indice du repère fixe (défaut : \texttt{0})
+    \item \texttt{c\_f} : couleur du repère fixe (défaut : \texttt{black})
+    \item \texttt{axe1} : l'axe pointant vers la droite (défaut : \texttt{x})
+    \item \texttt{axe2} : l'axe pointant vers le haut (défaut : \texttt{y})
+    \item \texttt{axe3} : l'axe sortant (défaut : \texttt{z})
+    \item \texttt{c}    : origine des repères (défaut : \texttt{O})
+    \item \texttt{c\_i} : indice de l'origine (défaut : \texttt{vide})
+    \item \texttt{t}    : origine du  repère translaté (défaut : \texttt{O})
+    \item \texttt{t\_i} : indice de l'origine du repère translaté  (défaut : \texttt{1})
 \end{itemize}
 Remarques : 
 \texttt{axe1,axe2,axe3} doivent être direct ! \texttt{xyz yzx zxy} !!
 }{%if not help mode
-    \ifthenelse{\equal{\mode}{t}\OR\equal{\mode}{tv}}{
+    \ifthenelse{\equal{\fp@mode}{t}\OR\equal{\fp@mode}{tv}}{
         % figures planes de rotation d'un repere par rapport à un autre
         \coordinate (a) at (0,0);
         \coordinate (b) at (1,0);
@@ -100,10 +97,10 @@ Remarques :
         \coordinate (z) at ($(a)+(-1,0.3)$);
         \draw [thick] (z) circle (3pt)              node [\ccf,below] {$\hphantom{\zzbt}=\zzbf$};
         \draw [thick,fill=black] (z) circle (0.5pt) node [\cct,below] {$\zzbt\hphantom{=\zzbf}$};
-        \draw [-latex,thick] ($(a)+1.7*(y0)$) -- node[above] {$\angle$} ($(b)+1.7*(y0)$);
-        \ifthenelse{\equal{\mode}{tv}}{%
+        \draw [-latex,thick] ($(a)+1.7*(y0)$) -- node[above] {$\fp@angle$} ($(b)+1.7*(y0)$);
+        \ifthenelse{\equal{\fp@mode}{tv}}{%
         \node at (0.9,-1.4) {$\begin{aligned}\Om{\rrt/\rrf}&=\vnull\\\TCV{\originedm}{\rrt}{\rrf}
-                                                         &=\dot{\angle}\xxbf\end{aligned}$};
+                                                         &=\dot{\fp@angle}\xxbf\end{aligned}$};
         }{}
     }{
         \coordinate (a) at (0,0);
@@ -117,20 +114,20 @@ Remarques :
         \draw [-latex,very thick,color=\ccf] (a) -- ($(a)+2.4*(y0)$) node [above] {$\yybf$};
         \draw [-latex,very thick,color=\cct] (a) -- ($(a)+2.4*(y1)$) node [above] {$\yybt$};
         \draw [-latex,very thick] 
-        pic["$\angle$",draw=black,-latex,
+        pic["$\fp@angle$",draw=black,-latex,
         angle eccentricity=1.2,angle radius=1.7cm] {angle=x0--a--x1}
-        pic["$\angle$",draw=black,-latex,
+        pic["$\fp@angle$",draw=black,-latex,
         angle eccentricity=1.2,angle radius=1.7cm] {angle=y0--a--y1};
         \coordinate (z) at ($(a)+(-1,0.3)$);
         \draw [thick,fill=black] (a) circle (1pt)   node [below,yshift=-0.5ex]{\origine};
         \draw [thick] (z) circle (3pt)              node [\ccf,below] {$\hphantom{\zzbt}=\zzbf$};
         \draw [thick,fill=black] (z) circle (0.5pt) node [\cct,below] {$\zzbt\hphantom{=\zzbf}$};
         % if mode not t but r or b
-        \ifthenelse{\equal{\mode}{r}}{%
-            \node at (0.9,-1.0) {$\Om{\rrt/\rrf}=\dot{\angle}\zzbf$};}
+        \ifthenelse{\equal{\fp@mode}{r}}{%
+            \node at (0.9,-1.0) {$\Om{\rrt/\rrf}=\dot{\fp@angle}\zzbf$};}
         {}
-        \ifthenelse{\equal{\mode}{b}}{%
-        \node at (0.9,-1.4) {$\begin{aligned}\Om{\rrt/\rrf}&=\dot{\angle}\zzbf\\\TCV{\originem}{\rrt}{\rrf}&=\vnull\end{aligned}$};
+        \ifthenelse{\equal{\fp@mode}{b}}{%
+        \node at (0.9,-1.4) {$\begin{aligned}\Om{\rrt/\rrf}&=\dot{\fp@angle}\zzbf\\\TCV{\originem}{\rrt}{\rrf}&=\vnull\end{aligned}$};
         }{}
     }
 }

@@ -1,6 +1,0 @@
-#!/bin/bash
-
-for file in *.pdf
-do 
-    ./pdf2eps 1 $(basename $file .pdf)
-done

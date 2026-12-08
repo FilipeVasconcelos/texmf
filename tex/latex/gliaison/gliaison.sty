@@ -1,4 +1,4 @@
-% fig-planes package
+% gliaison package
 % 
 % (c) Filipe Vasconcelos
 %
@@ -17,15 +17,13 @@
 \RequirePackage{tikzfmv}
 \RequirePackage{kinematik}
 \RequirePackage{rpcinematik}
-\def\hi{Ce paquet dessine des graphes de liaisons pour l'\'etude des m\'ecanismes.}
-\let\myDate\date
 
 %\newcommandx{\gliaison}[8][1=n]{ 
 \newcommandx{\gliaison}[2][1=,2=]{ 
 \def\typeC{o}
 \def\nbsolides{5}
 \def\liaison{contact}
-\def\color{red}
+\def\gl@color{red}
 \scSolideExt[bati]{black,ultra thick}
 \scSolides{bati}{bati}\scBati[-90]{B}{-1.5,0}
 \node[state,black,line width=1.5pt] (S0) at (1,0) {\tbf{0}};
@@ -33,7 +31,7 @@
 \pgfmathsetmacro{\nm}{0};
 \foreach \n in {1,...,\nbsolides}
 {
-    \node[state,\color,line width=1.5pt,right=2*\n of S0.west] (S\n) {\tbf{\n}};
+    \node[state,\gl@color,line width=1.5pt,right=2*\n of S0.west] (S\n) {\tbf{\n}};
     \pgfmathtruncatemacro\result{\n-1}
     \draw[bati] (S\result) -- node[below,midway,yshift=-1em] {\liaison} (S\n);
 }
@@ -44,4 +42,4 @@
 
 \endinput
 %%
-%% End of file `fig-planes.sty'.
+%% End of file `gliaison.sty'.

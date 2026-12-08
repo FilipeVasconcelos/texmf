@@ -11,13 +11,17 @@ esme/  -> https://github.com/EsmeEngineeringSchool/templatesLaTeX (branche main)
 # -----------------------------------------------------------------------------
 # dev. par un tier
 # -----------------------------------------------------------------------------
-doclicense/
-    [2018/02/17 v1.7.0 Support for putting documents under a license]
+doclicense/ : retiré (2026-12-08), la version de TeX Live (v3.3) est plus récente
+    que la copie locale (v1.7).
+
+altacv/ (anciennement base/)
+    [2022/11/03 AltaCV v1.6.5, LianTze Lim]
 
 Robert Papanicola :
 schemabloc/
     %macros dessin des schéma-blocs mise à jour 6 janvier 2009
-    % version 1.5
+    % version 1.5, modifiée localement (\sbInt...) : elle masque volontairement
+    % la v1.9 de TeX Live, dont schemablocfmv ne peut pas se servir.
 rpcinematik/
     verions 0.1 - 12/10/2007
     version 0.5 -  19 janvier 2009 - mise en ligne

@@ -8,13 +8,10 @@
 % 
 \NeedsTeXFormat{LaTeX2e}[1994/06/01]
 \ProvidesPackage{mintedscilabfmv}
-  [2020/11/17 v0.01 LaTeX package pour définir la syntaxe scilab pour minted]
+  [2026/12/08 v0.02 LaTeX package pour définir la syntaxe scilab pour minted]
 
-%\RequirePackage{minted}
-\RequirePackage{tcolorbox}
-\RequirePackage{etoolbox}
-\def\hi{Ce paquet définit une syntaxe minted scilab.}
-\let\myDate\date
+% minted exige une compilation avec -shell-escape
+\RequirePackage{minted}
 %\BeforeBeginEnvironment{minted}{\begin{tcolorbox}[enhanced,
 %                                                  breakable,
 %                                                  sharpish corners,
