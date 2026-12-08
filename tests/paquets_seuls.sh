@@ -18,6 +18,8 @@ cas=(
   "vecteurs-macros|vecteurs|\$\\ddvect{u}{ab}\\ddvecte{2}{u}\\dvecte{2}{u}\$"
   "gfluence-macros|gfluence|\\tikz\\draw[gfStyleLien](0,0)--(1,0);"
   "qcmexoq-macros|qcmexoq|\\question{a}\\facile"
+  "td-puis-tdexoq|td,tdexoq|\\exercice{E}\\question{a}\\facile"
+  "tdexoq-et-qcmexoq|tdexoq,qcmexoq|\\exercice{E}\\question{a}\\facile"
   "rstikz-exemple|rstikz|\\input{$racine/tex/latex/rstikz/tikz/rstikz.tex}"
   "kinematik-vecteurs|kinematik|\$\\torCeFull{a}{b}{c}{d}{e}\\rep{O}{0}\$"
 )

@@ -20,29 +20,34 @@
 %\RequirePackage{MnSymbol}
 \RequirePackage{bbding}
 
-\newcounter{numques}
+% Compatibilité avec td / examen (et entre tdexoq et qcmexoq) : le premier
+% paquet chargé définit les compteurs, \question et \exercice ; les suivants
+% gardent ses définitions.
+\@ifundefined{c@numques}{\newcounter{numques}}{}
 \setcounter{numques}{0}
+\@ifundefined{question}{%
 \newcommandx{\question}[2][1=]{
 \addtocounter{numques}{1}
 \hfill\break\noindent{\normalfont#1\bfseries Q\thenumques.\xspace\normalfont\normalcolor~#2}
-}
+}%
+}{}
 
-\newcommand{\mystar}{{\color{col1}\mbox{\footnotesize\FiveStar}}}
-\newcommand{\myestar}{{\color{col1}\mbox{\footnotesize\FiveStarOpen}}}
-\newcommand{\facile}{\mystar\myestar\myestar}
-\newcommand{\moyen}{\mystar\mystar\myestar}
-\newcommand{\difficile}{\mystar\mystar\mystar}
-\newcommand{\tresdifficile}{\mystar\mystar\mystar\mystar}
-\newcommand{\mpfacile}{\marginpar{\mystar}}
-\newcommand{\mpmoyen}{\marginpar{\mystar\mystar}}
-\newcommand{\mpdifficile}{\marginpar{\mystar\mystar\mystar}}
-\newcommand{\mptresdifficile}{\marginpar{\mystar\mystar\mystar\mystar}}
-\newcommand{\mprfacile}{\marginpar{\hfill\mystar}}
-\newcommand{\mprmoyen}{\marginpar{\hfill\mystar\mystar}}
-\newcommand{\mprdifficile}{\marginpar{\hfill\mystar\mystar\mystar}}
-\newcommand{\mprtresdifficile}{\marginpar{\hfill\mystar\mystar\mystar\mystar}}
+\providecommand{\mystar}{{\color{col1}\mbox{\footnotesize\FiveStar}}}
+\providecommand{\myestar}{{\color{col1}\mbox{\footnotesize\FiveStarOpen}}}
+\providecommand{\facile}{\mystar\myestar\myestar}
+\providecommand{\moyen}{\mystar\mystar\myestar}
+\providecommand{\difficile}{\mystar\mystar\mystar}
+\providecommand{\tresdifficile}{\mystar\mystar\mystar\mystar}
+\providecommand{\mpfacile}{\marginpar{\mystar}}
+\providecommand{\mpmoyen}{\marginpar{\mystar\mystar}}
+\providecommand{\mpdifficile}{\marginpar{\mystar\mystar\mystar}}
+\providecommand{\mptresdifficile}{\marginpar{\mystar\mystar\mystar\mystar}}
+\providecommand{\mprfacile}{\marginpar{\hfill\mystar}}
+\providecommand{\mprmoyen}{\marginpar{\hfill\mystar\mystar}}
+\providecommand{\mprdifficile}{\marginpar{\hfill\mystar\mystar\mystar}}
+\providecommand{\mprtresdifficile}{\marginpar{\hfill\mystar\mystar\mystar\mystar}}
 
-\newcommand*\ifcounter[1]{%
+\providecommand*\ifcounter[1]{%
 \ifcsname c@#1\endcsname
     \expandafter\@firstoftwo
 \else
@@ -50,8 +55,9 @@
 \fi
 }
 
-\ifcounter{chapter}{\newcounter{numexos}[chapter]}{\newcounter{numexos}}
+\ifcounter{numexos}{}{\ifcounter{chapter}{\newcounter{numexos}[chapter]}{\newcounter{numexos}}}
 %\setcounter{numexos}{0}
+\@ifundefined{exercice}{%
 \newcommandx{\exercice}[3][2=\Large,3=]{
     \setcounter{numques}{0}
     \addtocounter{numexos}{1}
@@ -64,7 +70,8 @@
         {\noindent{\newline\normalfont#2#3\bfseries Exercice\,\thenumexos\,}\\[0.2cm]}
         {\noindent{\newline\normalfont#2#3\bfseries Exercice\,\thenumexos\,:\,\,\,#1}\\[0.2cm]}
     }
-}
+}%
+}{}
 \endinput
 %%
 %% End of file `qcmexoq.sty'.
