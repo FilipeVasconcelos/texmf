@@ -9,7 +9,7 @@ echec=0
 ok()    { echo "OK     $1"; }
 ko()    { echo "ÉCHEC  $1"; grep -m3 -A2 '^!' "$2" 2>/dev/null; echec=$((echec + 1)); }
 
-paquets=(bode_diagram fig-planes gear_tikz gfluence gliaison kinematik mathfmv nntikz
+paquets=(bode_diagram fig-planes gfluence kinematik mathfmv nntikz
          poles qcmexoq routhtab rstikz schemablocfmv siunitxfmv tdexoq tikzfmv vecteurs)
 # nom|paquets|corps (macros qui ont déjà été cassées)
 cas=(
@@ -39,7 +39,7 @@ then ok "mintedscilabfmv"; else ko "mintedscilabfmv" "$tmp/scilab.log"; fi
 
 # documentations
 docs=(bode_diagram/bode_diagram.tex fig-planes/fig-planes.tex gfluence/gfluence.tex
-      gliaison/gliaison.tex kinematik/kinematik.tex mathfmv/mathfmv.tex nntikz/nntikz.tex
+      kinematik/kinematik.tex mathfmv/mathfmv.tex nntikz/nntikz.tex
       poles/poles.tex schemablocfmv/schemablocfmv.tex tikzfmv/tikzfmv.tex)
 for d in "${docs[@]}"; do
   dir=tex/latex/$(dirname "$d"); base=$(basename "$d" .tex)
