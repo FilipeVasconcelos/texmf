@@ -24,3 +24,10 @@ Pour modifier un template depuis ce dépôt : `cd tex/latex/esme && git switch m
 commit, `git push` vers templatesLaTeX, puis `git add tex/latex/esme` et commit ici.
 
 Les paquets fmv (`tikzfmv`, `mathfmv`, `kinematik`, `fig-planes`, …) restent maintenus ici.
+
+## Tests de compilation
+
+`tests/paquets_seuls.sh` vérifie que chaque paquet fmv se charge seul dans un document minimal,
+que quelques macros déjà cassées par le passé fonctionnent, et que les documentations compilent.
+Il tourne à chaque push et pull request (GitHub Actions, workflow `Compilation`, TeX Live de
+Ubuntu 24.04). En local : `TEXMFHOME=~/texmf tests/paquets_seuls.sh`.
