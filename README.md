@@ -15,10 +15,10 @@ git pull && git submodule update --init --recursive
 
 ## Mettre à jour les templates ESME
 
-C'est automatique : chaque nuit, le workflow `maj-sous-module.yml` avance le
+C'est automatique : chaque mois (le 1er à 03:17 UTC), le workflow `maj-sous-module.yml` avance le
 sous-module sur le dernier `main` de templatesLaTeX, lance `tests/paquets_seuls.sh`
 et pousse le nouveau pointeur sur `master` si les tests passent (sinon le workflow
-échoue et master ne bouge pas). Pour ne pas attendre la nuit : onglet Actions,
+échoue et master ne bouge pas). Pour ne pas attendre : onglet Actions,
 « Mise à jour du sous-module esme », « Run workflow ». Ensuite, sur chaque poste :
 
 ```bash

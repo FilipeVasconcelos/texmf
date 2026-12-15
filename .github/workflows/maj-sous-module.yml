@@ -1,6 +1,6 @@
 name: Mise à jour du sous-module esme
 
-# Avance chaque nuit le sous-module tex/latex/esme sur le dernier commit de
+# Avance chaque mois (le 1er) le sous-module tex/latex/esme sur le dernier commit de
 # main de templatesLaTeX. Les tests de compilation tournent d'abord : le
 # pointeur n'est poussé sur master que s'ils passent. En cas d'échec, le
 # workflow échoue (GitHub prévient par courriel) et master ne bouge pas.
@@ -8,7 +8,7 @@ name: Mise à jour du sous-module esme
 
 on:
   schedule:
-    - cron: '17 3 * * *'
+    - cron: '17 3 1 * *'
   workflow_dispatch:
 
 permissions:
